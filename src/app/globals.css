@@ -1,38 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* SHOELOCK Brand Design System Palette */
-  --color-primary: #101010;
-  --color-secondary: #FFFFFF;
-  --color-bg-stone: #F7F7F5;
-  --color-text-main: #171717;
-  --color-text-muted: #858585;
-  --color-accent-volt: #D9FF00;
-  --color-accent-volt-hover: #C5E600;
-  --color-border-subtle: #E7E7E3;
+  /* RUGBY WHITE Luxury Skincare Design System */
+  --color-primary: #581527;
+  --color-primary-deep: #3F0E1B;
+  --color-secondary: #FEF7FB;
+  --color-bg-blush: #FEF7FB;
+  --color-bg-rose-tint: #FDEAF3;
+  --color-text-main: #2A1018;
+  --color-text-muted: #8A304C;
+  --color-accent-rose: #AE3E64;
+  --color-accent-pink: #EA90B5;
+  --color-border-subtle: #F4CEDF;
   --color-surface-card: #FFFFFF;
-  --color-dark-surface: #171717;
-  --color-dark-border: #262626;
 
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 :root {
-  --primary: #101010;
-  --secondary: #FFFFFF;
-  --background: #F7F7F5;
-  --foreground: #171717;
-  --muted: #858585;
-  --accent: #D9FF00;
+  --primary: #581527;
+  --primary-deep: #3F0E1B;
+  --secondary: #FEF7FB;
+  --background: #FEF7FB;
+  --foreground: #2A1018;
+  --muted: #8A304C;
+  --accent: #AE3E64;
   --card: #FFFFFF;
-  --border: #E7E7E3;
+  --border: #F4CEDF;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #F7F7F5;
-  color: #171717;
+  background-color: var(--background);
+  color: var(--foreground);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -46,65 +48,67 @@ body {
   min-height: 100vh;
 }
 
-/* High-heat Electric Volt Selection */
 ::selection {
-  background-color: #D9FF00;
-  color: #101010;
+  background-color: #581527;
+  color: #FEF7FB;
 }
 
-/* Minimalist Editorial Scrollbar */
+/* Luxury Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F7F7F5;
+  background: #FEF7FB;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #101010;
-  border-radius: 0px;
+  background: #8A304C;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #333333;
+  background: #581527;
 }
 
-/* Editorial Typography */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-sans);
-  letter-spacing: -0.03em;
-  font-weight: 800;
+/* Hide scrollbars cleanly for mobile horizontal rails */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
-.tracking-editorial {
-  letter-spacing: 0.18em;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.tracking-tighter-headline {
-  letter-spacing: -0.04em;
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Custom Sneakerhead Glow & Subtle Interactions */
-.hover-lift {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-.hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.08);
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
 }
 
-.sneaker-card-image {
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.group:hover .sneaker-card-image {
-  transform: scale(1.06) rotate(-1.5deg);
-}
-
-/* Infinite Marquee Ticker */
 @keyframes marquee {
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
@@ -113,23 +117,18 @@ h1, h2, h3, h4, h5, h6 {
 .animate-marquee {
   display: flex;
   width: 200%;
-  animation: marquee 26s linear infinite;
+  animation: marquee 28s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Pulse glow for limited drops */
-@keyframes voltPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(217, 255, 0, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(217, 255, 0, 0);
-  }
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.volt-pulse {
-  animation: voltPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -16px rgba(63, 14, 27, 0.14);
 }

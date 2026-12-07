@@ -5,7 +5,6 @@ import AmbarNavbar from "@/components/AmbarNavbar";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
-import OtpLoginGate from "@/components/OtpLoginGate";
 import { flagshipProduct } from "@/data/products";
 
 export const metadata: Metadata = {
@@ -84,7 +83,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap"
           rel="stylesheet"
         />
         <script
@@ -173,7 +172,6 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#FEF7FB] text-[#2A1018] antialiased selection:bg-[#581527] selection:text-[#FEF7FB]">
         <CartProvider>
-          <OtpLoginGate />
           <AmbarNavbar />
           <CartDrawer />
           <main className="flex-1">{children}</main>

@@ -8,7 +8,7 @@ import { useLivePrice } from "@/hooks/useLivePrice";
 
 export default function FloatingWhatsApp() {
   const [showTooltip, setShowTooltip] = useState(false);
-  const { inStock } = useLivePrice();
+  const { price, inStock } = useLivePrice();
 
   const handleClick = () => {
     if (!inStock) {
@@ -19,7 +19,7 @@ export default function FloatingWhatsApp() {
         "_blank"
       );
     } else {
-      window.open(generateConciergeWhatsAppUrl(), "_blank");
+      window.open(generateConciergeWhatsAppUrl(price), "_blank");
     }
   };
 

@@ -1,5 +1,14 @@
-# What a project can make again, and nobody needs to keep.
+# Dependencies
 node_modules/
+.pnp
+.pnp.*
+
+# Build & caches
+.next/
+out/
+build/
+.turbo/
+.cache/
 .venv/
 venv/
 __pycache__/
@@ -7,8 +16,13 @@ target/
 vendor/
 .gradle/
 DerivedData/
-.next/cache/
-.turbo/
-.cache/
+
+# Env & misc
+.env*
+!.env.example
 .DS_Store
+*.pem
 *.log
+*.tsbuildinfo
+next-env.d.ts
+*.zip
