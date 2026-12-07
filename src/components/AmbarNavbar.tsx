@@ -232,7 +232,7 @@ export default function AmbarNavbar() {
 
             <Link
               href="/login"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => setOpenMenuPath(null)}
               className="py-3 border-b border-[#F4CEDF]/60 text-[#581527] font-bold flex items-center justify-between"
             >
               <span>SIGN IN / ACCOUNT</span>
