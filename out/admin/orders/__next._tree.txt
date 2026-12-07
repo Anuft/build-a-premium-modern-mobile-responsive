@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/1wu2qgkpl_5wd.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&display=swap","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"orders","h":96,"c":"$Q3"}]]
+1:[["children",{"s":"admin","h":64,"c":"$Q2"}]]
+0:{"b":"QTkD6mZuLhZDpD-fgJYwy","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
