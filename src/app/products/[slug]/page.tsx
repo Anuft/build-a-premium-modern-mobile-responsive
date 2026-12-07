@@ -1,8 +1,8 @@
 import React from "react";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import ProductDetailClient from "./ProductDetailClient";
-import { products } from "@/data/products";
+import { products, flagshipProduct } from "@/data/products";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -19,10 +19,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  if (slug === "10-days-challenge") {
-    permanentRedirect("/products/rugby-white-night-cream");
-  }
-  const product = products.find((p) => p.slug === slug);
+  const product =
+    slug === "10-days-challenge"
+      ? flagshipProduct
+      : products.find((p) => p.slug === slug);
 
   if (!product) {
     return {
@@ -43,16 +43,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProductPage({ params }: PageProps) {
   const { slug } = await params;
-  if (slug === "10-days-challenge") {
-    permanentRedirect("/products/rugby-white-night-cream");
-  }
-  const product = products.find((p) => p.slug === slug);
+  const product =
+    slug === "10-days-challenge"
+      ? flagshipProduct
+      : products.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
   }
 
-  // Related products
   const relatedProducts = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return <ProductDetailClient product={product} relatedProducts={relatedProducts} />;
