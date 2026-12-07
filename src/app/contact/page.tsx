@@ -1,0 +1,229 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { Mail, Clock, MapPin, Send, CheckCircle2, ChevronDown, PhoneCall } from "lucide-react";
+import { siteConfig } from "@/data/siteConfig";
+import { WhatsAppIcon, InstagramIcon } from "@/components/Icons";
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "Rugby White Skincare Consultation",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) return;
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="bg-[#FEF7FB] text-[#1C1C1C] min-h-screen pt-28 pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14 space-y-2">
+          <span className="text-xs font-sans tracking-[0.3em] uppercase text-[#AE3E64] font-bold block">
+            WE ARE HERE FOR YOU
+          </span>
+          <h1 className="font-serif text-3xl sm:text-5xl text-[#1C1C1C] tracking-tight">
+            Customer Concierge &amp; Inquiries.
+          </h1>
+          <p className="font-sans text-xs sm:text-sm text-[#1C1C1C]/70 font-light leading-relaxed">
+            Have questions about the Rugby White Night Cream or your order? Connect directly with our skincare team.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Left 5 Columns: Concierge Info Cards */}
+          <div className="lg:col-span-5 space-y-4">
+            {/* WhatsApp Priority Card */}
+            <div className="p-8 rounded-2xl bg-[#581527] text-[#FEF7FB] shadow-md border border-[#8A304C] space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#25D366] text-white flex items-center justify-center">
+                  <WhatsAppIcon className="w-5 h-5 fill-white" />
+                </div>
+                <div>
+                  <span className="text-[10px] font-sans tracking-widest uppercase text-[#AE3E64] font-bold">
+                    FASTEST RESPONSE
+                  </span>
+                  <h3 className="font-serif text-xl font-bold">Official WhatsApp Support</h3>
+                </div>
+              </div>
+              <p className="text-xs text-[#F4CEDF]/80 font-sans leading-relaxed">
+                Connect directly with our dedicated skincare concierge for instant ordering assistance or delivery tracking.
+              </p>
+              <a
+                href={`https://wa.me/91${siteConfig.whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#20BA5A] text-white text-xs font-sans tracking-wider uppercase font-bold transition-colors flex items-center justify-center gap-2 shadow-xs"
+              >
+                <WhatsAppIcon className="w-4 h-4 fill-white" />
+                <span>CHAT ON WHATSAPP: {siteConfig.whatsappFormatted}</span>
+              </a>
+            </div>
+
+            {/* Support Info Box */}
+            <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF] border border-[#F4CEDF] shadow-xs space-y-5 text-xs font-sans">
+              <div className="flex items-start gap-4">
+                <Mail className="w-5 h-5 text-[#AE3E64] flex-shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#1C1C1C] uppercase tracking-wider block">
+                    Email Support
+                  </span>
+                  <a
+                    href={`mailto:${siteConfig.contactEmail}`}
+                    className="text-[#1C1C1C]/80 hover:text-[#AE3E64] underline mt-0.5 block"
+                  >
+                    {siteConfig.contactEmail}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <Clock className="w-5 h-5 text-[#AE3E64] flex-shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#1C1C1C] uppercase tracking-wider block">
+                    Working Hours
+                  </span>
+                  <span className="text-[#1C1C1C]/80 mt-0.5 block">{siteConfig.supportHours}</span>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <InstagramIcon className="w-5 h-5 text-[#AE3E64] flex-shrink-0 mt-0.5" />
+                <div>
+                  <span className="font-bold text-[#1C1C1C] uppercase tracking-wider block">
+                    Official Instagram
+                  </span>
+                  <a
+                    href={siteConfig.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#1C1C1C]/80 hover:text-[#AE3E64] underline mt-0.5 block"
+                  >
+                    {siteConfig.instagramHandle}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right 7 Columns: Inquiry Form */}
+          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-2xl border border-[#F4CEDF] p-6 sm:p-10 shadow-xs">
+            <h3 className="font-serif text-2xl font-bold text-[#1C1C1C] mb-1">Send a Message</h3>
+            <p className="text-xs text-[#8A304C] font-sans mb-6">
+              Our team responds to all customer questions within a few hours.
+            </p>
+
+            {submitted ? (
+              <div className="p-8 rounded-xl bg-[#FEF7FB] border border-[#AE3E64] text-center space-y-3">
+                <CheckCircle2 className="w-10 h-10 text-[#2E7D32] mx-auto" />
+                <h4 className="font-serif text-xl font-bold text-[#1C1C1C]">Thank you for your note!</h4>
+                <p className="text-xs text-[#1C1C1C]/80 font-sans max-w-sm mx-auto leading-relaxed">
+                  Our team has received your inquiry and will connect with you shortly via WhatsApp or email.
+                </p>
+                <button
+                  onClick={() => setSubmitted(false)}
+                  className="mt-3 px-6 py-2 rounded-full border border-[#AE3E64] text-xs font-sans tracking-wider uppercase font-bold text-[#AE3E64]"
+                >
+                  SEND ANOTHER MESSAGE
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-sans font-semibold text-[#1C1C1C] uppercase tracking-wider block">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. Priya Sharma"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#FEF7FB] border border-[#F4CEDF] rounded-lg text-xs font-sans focus:outline-none focus:border-[#AE3E64]"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-sans font-semibold text-[#1C1C1C] uppercase tracking-wider block">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      placeholder="e.g. priya@gmail.com"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#FEF7FB] border border-[#F4CEDF] rounded-lg text-xs font-sans focus:outline-none focus:border-[#AE3E64]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-sans font-semibold text-[#1C1C1C] uppercase tracking-wider block">
+                      Mobile Number
+                    </label>
+                    <input
+                      type="tel"
+                      placeholder="e.g. 9876543210"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#FEF7FB] border border-[#F4CEDF] rounded-lg text-xs font-sans focus:outline-none focus:border-[#AE3E64]"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-sans font-semibold text-[#1C1C1C] uppercase tracking-wider block">
+                      Subject
+                    </label>
+                    <select
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      className="w-full px-4 py-3 bg-[#FEF7FB] border border-[#F4CEDF] rounded-lg text-xs font-sans focus:outline-none focus:border-[#AE3E64] cursor-pointer"
+                    >
+                      <option value="Rugby White Skincare Consultation">Rugby White Skincare Consultation</option>
+                      <option value="Order Tracking">Order &amp; Delivery Tracking</option>
+                      <option value="Wholesale">Wholesale &amp; Reseller Packs</option>
+                      <option value="General">General Inquiry</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-sans font-semibold text-[#1C1C1C] uppercase tracking-wider block">
+                    Your Message *
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="How may our skincare team help you today?"
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="w-full px-4 py-3 bg-[#FEF7FB] border border-[#F4CEDF] rounded-lg text-xs font-sans focus:outline-none focus:border-[#AE3E64]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full py-3.5 px-6 rounded-full bg-[#AE3E64] hover:bg-[#8A304C] text-white text-xs font-sans tracking-[0.2em] uppercase font-bold flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>SUBMIT MESSAGE</span>
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
