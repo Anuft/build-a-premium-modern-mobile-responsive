@@ -51,7 +51,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Props)
   };
 
   return (
-    <div className="bg-[#FEF7FB] text-[#1C1C1C] min-h-screen pt-8 pb-24">
+    <div className="bg-[#FEF7FB] text-[#1C1C1C] min-h-screen pt-28 sm:pt-32 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb Navigation */}
         <nav className="flex items-center gap-2 text-xs font-sans text-[#8A304C] mb-8">
