@@ -30,7 +30,7 @@ export default function RugbyWhiteLogo({
     : "fill-[#581527] text-[#581527]";
 
   const subColor = isLight
-    ? "text-[#8A304C]"
+    ? "text-[#EA90B5]"
     : isGold
     ? "text-[#EA90B5]"
     : "text-[#8A304C]";

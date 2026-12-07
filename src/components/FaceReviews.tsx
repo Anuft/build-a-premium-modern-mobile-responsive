@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Star, CheckCircle2, Sparkles, ArrowRight, ShieldCheck, MessageCircle, Eye } from "lucide-react";
+import { Star, CheckCircle2, Sparkles, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/Icons";
 import { siteConfig } from "@/data/siteConfig";
 import { useLivePrice } from "@/hooks/useLivePrice";
@@ -82,13 +82,16 @@ export default function FaceReviews() {
   const current = reviewCases[activeTab];
 
   return (
-    <section id="face-reviews" className="py-24 sm:py-32 bg-[#FEF7FB] text-[#2A1018] border-b border-[#F4CEDF] overflow-hidden scroll-mt-28">
+    <section
+      id="face-reviews"
+      className="py-20 sm:py-28 bg-[#FEF7FB] text-[#2A1018] border-b border-[#F4CEDF] overflow-hidden scroll-mt-24"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18 space-y-4">
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
           <div className="inline-flex items-center justify-center gap-3">
             <span className="w-8 h-[1px] bg-[#581527]" />
-            <span className="text-xs font-sans tracking-[0.35em] uppercase text-[#581527] font-semibold flex items-center gap-2">
+            <span className="text-xs font-sans tracking-[0.3em] uppercase text-[#581527] font-semibold flex items-center gap-2">
               <Sparkles className="w-3.5 h-3.5 text-[#AE3E64]" />
               <span>AUTHENTIC FACE REVIEWS &amp; RESULTS</span>
             </span>
@@ -102,20 +105,21 @@ export default function FaceReviews() {
             </span>
           </h2>
 
-          <p className="font-sans text-sm sm:text-base text-[#2A1018]/75 font-light max-w-xl mx-auto leading-relaxed pt-2">
-            See authentic face reviews and transformations directly from Rugby White clients. Documented improvements in acne, dark spots, sun tanning, and natural glass-skin radiance.
+          <p className="font-sans text-sm sm:text-base text-[#2A1018]/75 font-light max-w-xl mx-auto leading-relaxed pt-1">
+            Authentic reviews and documented improvements in sun tanning, dark marks, and overnight radiance shared directly by Rugby White clients.
           </p>
         </div>
 
         {/* Interactive Tab Navigation */}
-        <div className="flex items-center justify-start sm:justify-center gap-2 sm:gap-4 overflow-x-auto pb-4 mb-10 scrollbar-none">
+        <div className="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto pb-3 mb-8 scrollbar-none">
           {reviewCases.map((rc, idx) => {
             const isActive = activeTab === idx;
             return (
               <button
                 key={rc.id}
+                type="button"
                 onClick={() => setActiveTab(idx)}
-                className={`px-5 py-3 text-xs font-sans tracking-[0.2em] uppercase font-semibold whitespace-nowrap transition-all duration-300 border ${
+                className={`px-6 py-3 rounded-full text-xs font-sans tracking-[0.18em] uppercase font-semibold whitespace-nowrap transition-all duration-300 border cursor-pointer ${
                   isActive
                     ? "bg-[#581527] text-[#FEF7FB] border-[#581527] shadow-md"
                     : "bg-[#FFFFFF] text-[#2A1018]/80 border-[#F4CEDF] hover:border-[#581527] hover:text-[#581527]"
@@ -128,32 +132,31 @@ export default function FaceReviews() {
         </div>
 
         {/* Featured Case Stage */}
-        <div className="bg-[#FFFFFF] border border-[#FDEAF3] shadow-xl p-6 sm:p-10 lg:p-12 transition-all duration-500">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* Left Column: Authentic Campaign Photograph */}
+        <div className="bg-[#FFFFFF] rounded-2xl sm:rounded-3xl border border-[#F4CEDF] shadow-xl p-5 sm:p-10 lg:p-12 transition-all duration-500">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column */}
             <div className="lg:col-span-6 relative">
-              <div className="relative aspect-[4/5] sm:aspect-square lg:aspect-[4/5] w-full overflow-hidden bg-[#FDEAF3] border border-[#F4CEDF] shadow-lg group">
+              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#FDEAF3] border border-[#F4CEDF] shadow-md group">
                 <Image
                   src={current.image}
                   alt={current.title}
                   fill
-                  priority
-                  className="object-contain p-2 transition-transform duration-700 group-hover:scale-102"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-3 transition-transform duration-700 group-hover:scale-[1.02]"
                 />
 
-                {/* Badge Overlay */}
-                <div className="absolute top-4 left-4 bg-[#581527] text-[#FEF7FB] px-3 py-1.5 text-[10px] font-sans tracking-[0.25em] uppercase font-semibold shadow-md">
+                <div className="absolute top-4 left-4 bg-[#581527] text-[#FEF7FB] px-3.5 py-1.5 rounded-full text-[10px] font-sans tracking-[0.2em] uppercase font-semibold shadow-md">
                   {current.tag}
                 </div>
 
-                <div className="absolute bottom-4 left-4 right-4 bg-[#3F0E1B]/90 backdrop-blur-md px-4 py-2.5 flex items-center justify-between text-xs text-[#FEF7FB] font-sans">
+                <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-[#3F0E1B]/90 backdrop-blur-md px-4 py-2.5 flex items-center justify-between text-xs text-[#FEF7FB] font-sans">
                   <span>{current.duration}</span>
                   {current.sourceUrl && (
                     <a
                       href={current.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#AE3E64] hover:underline flex items-center gap-1 text-[11px]"
+                      className="text-[#EA90B5] hover:underline flex items-center gap-1 text-[11px] font-semibold"
                     >
                       <span>VIEW ON IG</span>
                       <ArrowRight className="w-3 h-3" />
@@ -163,22 +166,20 @@ export default function FaceReviews() {
               </div>
             </div>
 
-            {/* Right Column: Review Details & Verified Outcomes */}
+            {/* Right Column */}
             <div className="lg:col-span-6 space-y-6">
-              {/* Star Rating & Badge */}
               <div className="flex items-center gap-3">
                 <div className="flex items-center text-[#AE3E64]">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <span className="text-xs font-sans tracking-widest uppercase text-[#8A304C] font-medium">
+                <span className="text-xs font-sans tracking-widest uppercase text-[#8A304C] font-semibold">
                   5.0 / 5.0 VERIFIED RATING
                 </span>
               </div>
 
-              {/* Title & Subtitle */}
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <h3 className="font-serif text-2xl sm:text-4xl text-[#581527] tracking-tight leading-[1.1]">
                   {current.title}
                 </h3>
@@ -187,22 +188,19 @@ export default function FaceReviews() {
                 </p>
               </div>
 
-              {/* Verified Client Testimonial Quote */}
-              <div className="p-5 sm:p-6 bg-[#FEF7FB] border-l-2 border-[#581527] space-y-3">
-                <p className="font-serif italic text-base sm:text-lg text-[#581527] leading-relaxed">
+              <div className="p-5 sm:p-6 rounded-2xl bg-[#FEF7FB] border-l-4 border-[#581527] space-y-3">
+                <p className="font-serif italic text-lg sm:text-xl text-[#581527] leading-relaxed">
                   {current.testimonial}
                 </p>
                 <div className="flex items-center justify-between text-xs font-sans text-[#8A304C] pt-1">
-                  <span className="font-medium text-[#581527]">{current.reviewer}</span>
+                  <span className="font-semibold text-[#581527]">{current.reviewer}</span>
                   <span className="text-[11px]">{current.source}</span>
                 </div>
               </div>
 
-              {/* Targeted Concerns vs Visible Outcomes */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                {/* Target Concerns */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
                 <div className="space-y-3">
-                  <span className="text-[11px] font-sans tracking-[0.25em] uppercase text-[#8A304C] font-semibold block">
+                  <span className="text-[11px] font-sans tracking-[0.22em] uppercase text-[#8A304C] font-bold block">
                     TARGET CONCERNS
                   </span>
                   <ul className="space-y-2 text-xs font-sans text-[#2A1018]/80">
@@ -215,9 +213,8 @@ export default function FaceReviews() {
                   </ul>
                 </div>
 
-                {/* Visible Outcomes */}
                 <div className="space-y-3">
-                  <span className="text-[11px] font-sans tracking-[0.25em] uppercase text-[#581527] font-semibold block">
+                  <span className="text-[11px] font-sans tracking-[0.22em] uppercase text-[#581527] font-bold block">
                     DOCUMENTED RESULTS
                   </span>
                   <ul className="space-y-2 text-xs font-sans text-[#581527]">
@@ -231,8 +228,8 @@ export default function FaceReviews() {
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              {/* Actions */}
+              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <a
                   href={`https://wa.me/91${siteConfig.whatsappNumber}?text=${encodeURIComponent(
                     inStock
@@ -241,7 +238,7 @@ export default function FaceReviews() {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`py-3.5 px-6 text-[#FFFFFF] text-xs font-sans tracking-[0.18em] uppercase font-bold transition-colors text-center shadow-md flex items-center justify-center gap-2 cursor-pointer ${
+                  className={`py-3.5 px-6 rounded-full text-[#FFFFFF] text-xs font-sans tracking-[0.18em] uppercase font-bold transition-colors text-center shadow-md flex items-center justify-center gap-2 cursor-pointer ${
                     inStock ? "bg-[#25D366] hover:bg-[#20BA5A]" : "bg-[#581527] hover:bg-[#3F0E1B]"
                   }`}
                 >
@@ -249,48 +246,42 @@ export default function FaceReviews() {
                   <span>{inStock ? `ORDER ON WHATSAPP · ₹${price}` : "RESTOCK ALERT ON WHATSAPP"}</span>
                 </a>
 
-                <a
-                  href={`https://wa.me/91${siteConfig.whatsappNumber}?text=${encodeURIComponent(
-                    inStock
-                      ? "Hi Rugby White, I saw the face reviews and would like to order the Rugby White Night Cream"
-                      : "Hi Rugby White, I saw the face reviews and would like to ask when the Rugby White Night Cream will be back in stock"
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-3.5 px-6 bg-[#25D366] text-[#FFFFFF] text-xs font-sans tracking-[0.15em] uppercase font-semibold hover:bg-[#20BA5A] transition-colors text-center shadow-sm flex items-center justify-center gap-2"
+                <Link
+                  href="/products/rugby-white-night-cream"
+                  className="py-3.5 px-6 rounded-full border border-[#581527] text-[#581527] hover:bg-[#581527] hover:text-[#FEF7FB] text-xs font-sans tracking-[0.16em] uppercase font-bold transition-colors text-center flex items-center justify-center gap-2"
                 >
-                  <WhatsAppIcon className="w-4 h-4 fill-current" />
-                  <span>{inStock ? "ASK ON WHATSAPP" : "INQUIRE ON WHATSAPP"}</span>
-                </a>
+                  <span>FULL FORMULA DETAILS</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
 
         {/* Proof Metrics Strip */}
-        <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
-          <div className="p-6 bg-[#FFFFFF] border border-[#FDEAF3] shadow-sm">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#F4CEDF] shadow-sm">
             <span className="font-serif text-3xl sm:text-4xl font-bold text-[#581527] block">98%</span>
             <span className="text-[11px] font-sans tracking-widest uppercase text-[#8A304C] mt-1 block">
               Noticeable Radiant Glow
             </span>
           </div>
 
-          <div className="p-6 bg-[#FFFFFF] border border-[#FDEAF3] shadow-sm">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#F4CEDF] shadow-sm">
             <span className="font-serif text-3xl sm:text-4xl font-bold text-[#581527] block">10,000+</span>
             <span className="text-[11px] font-sans tracking-widest uppercase text-[#8A304C] mt-1 block">
               Happy Clients Since 2020
             </span>
           </div>
 
-          <div className="p-6 bg-[#FFFFFF] border border-[#FDEAF3] shadow-sm">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#F4CEDF] shadow-sm">
             <span className="font-serif text-3xl sm:text-4xl font-bold text-[#581527] block">4.9 ★</span>
             <span className="text-[11px] font-sans tracking-widest uppercase text-[#8A304C] mt-1 block">
               Average Satisfaction Rating
             </span>
           </div>
 
-          <div className="p-6 bg-[#FFFFFF] border border-[#FDEAF3] shadow-sm">
+          <div className="p-6 rounded-2xl bg-[#FFFFFF] border border-[#F4CEDF] shadow-sm">
             <span className="font-serif text-3xl sm:text-4xl font-bold text-[#581527] block">0%</span>
             <span className="text-[11px] font-sans tracking-widest uppercase text-[#8A304C] mt-1 block">
               Bleach, Steroids or Parabens
