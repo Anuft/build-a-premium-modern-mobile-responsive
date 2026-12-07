@@ -13,8 +13,9 @@ export default function AmbarNavbar() {
   const { price, inStock } = useLivePrice();
   const { items, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openMenuPath, setOpenMenuPath] = useState<string | null>(null);
   const pathname = usePathname();
+  const mobileMenuOpen = openMenuPath === pathname;
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -26,11 +27,6 @@ export default function AmbarNavbar() {
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   const leftNavLinks = [
     { label: "HOME", href: "/" },
@@ -77,7 +73,7 @@ export default function AmbarNavbar() {
             <div className="flex items-center justify-start">
               <button
                 type="button"
-                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                onClick={() => setOpenMenuPath((prev) => (prev === pathname ? null : pathname))}
                 className="lg:hidden p-2 -ml-2 rounded-full text-[#2A1018] hover:text-[#581527] hover:bg-[#FDEAF3] transition-colors cursor-pointer"
                 aria-label="Toggle Navigation Menu"
                 aria-expanded={mobileMenuOpen}
@@ -224,7 +220,7 @@ export default function AmbarNavbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => setOpenMenuPath(null)}
                 className={`py-3 border-b border-[#F4CEDF]/60 flex items-center justify-between transition-colors ${
                   pathname === item.href ? "text-[#AE3E64] font-bold" : "text-[#2A1018] hover:text-[#581527]"
                 }`}
